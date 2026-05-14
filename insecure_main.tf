@@ -1,6 +1,9 @@
 # Intentionally insecure Terraform for secure-check MVP testing.
 
 resource "aws_s3_bucket" "public_bucket" {
+  versioning {
+    enabled = true
+  }
   bucket = "my-public-bucket"
   acl    = "public-read"
 }
